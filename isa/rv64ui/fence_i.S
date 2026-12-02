@@ -41,6 +41,10 @@ la a5, 3f
 jalr t1, a5, 0
 TEST_CASE( 3, a3, 777, nop )
 
+# Make sure that all reserved fields (including rd) are ignored
+TEST_CASE( 5, a4, 0x77, \
+  li a4, 0x77; .word 0xffff970f; )
+
 TEST_PASSFAIL
 
 RVTEST_CODE_END
