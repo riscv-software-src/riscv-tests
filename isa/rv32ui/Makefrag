@@ -8,7 +8,7 @@ rv32ui_sc_tests = \
 	and andi \
 	auipc \
 	beq bge bgeu blt bltu bne \
-	fence_i \
+	fence fence_i \
 	jal jalr \
 	lb lbu lh lhu lw ld_st \
 	lui \
