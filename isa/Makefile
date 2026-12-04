@@ -42,6 +42,7 @@ include $(src_dir)/rv32ua/Makefrag
 include $(src_dir)/rv32uf/Makefrag
 include $(src_dir)/rv32ud/Makefrag
 include $(src_dir)/rv32up/Makefrag
+include $(src_dir)/rv32uzfh/Makefrag
 include $(src_dir)/rv32uzabha/Makefrag
 include $(src_dir)/rv32uzabha_zacas/Makefrag
 include $(src_dir)/rv32uzacas/Makefrag
