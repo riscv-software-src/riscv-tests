@@ -1,0 +1,9 @@
+#=======================================================================
+# Makefrag for rv32uzfa tests
+#-----------------------------------------------------------------------
+
+rv32uzfa_sc_tests = \
+	fcmp fcvtmod fli fminm fround fmv \
+
+rv32uzfa_p_tests = $(addprefix rv32uzfa-p-, $(rv32uzfa_sc_tests))
+rv32uzfa_v_tests = $(addprefix rv32uzfa-v-, $(rv32uzfa_sc_tests))
