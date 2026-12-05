@@ -1,0 +1,9 @@
+#=======================================================================
+# Makefrag for rv32uzcb tests
+#-----------------------------------------------------------------------
+
+rv32uzcb_sc_tests = \
+	zcb \
+
+rv32uzcb_p_tests = $(addprefix rv32uzcb-p-, $(rv32uzcb_sc_tests))
+rv32uzcb_v_tests = $(addprefix rv32uzcb-v-, $(rv32uzcb_sc_tests))
