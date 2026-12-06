@@ -1,0 +1,9 @@
+#=======================================================================
+# Makefrag for rv64uzknh tests
+#-----------------------------------------------------------------------
+
+rv64uzknh_sc_tests = \
+	sha256sig0 sha256sig1 sha256sum0 sha256sum1 sha512sig0 sha512sig1 sha512sum0 sha512sum1 \
+
+rv64uzknh_p_tests = $(addprefix rv64uzknh-p-, $(rv64uzknh_sc_tests))
+rv64uzknh_v_tests = $(addprefix rv64uzknh-v-, $(rv64uzknh_sc_tests))

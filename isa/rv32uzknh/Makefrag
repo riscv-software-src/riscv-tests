@@ -1,0 +1,9 @@
+#=======================================================================
+# Makefrag for rv32uzknh tests
+#-----------------------------------------------------------------------
+
+rv32uzknh_sc_tests = \
+	sha256sig0 sha256sig1 sha256sum0 sha256sum1 sha512sig0h sha512sig0l sha512sig1h sha512sig1l sha512sum0r sha512sum1r \
+
+rv32uzknh_p_tests = $(addprefix rv32uzknh-p-, $(rv32uzknh_sc_tests))
+rv32uzknh_v_tests = $(addprefix rv32uzknh-v-, $(rv32uzknh_sc_tests))
