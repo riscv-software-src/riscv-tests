@@ -27,6 +27,7 @@ include $(src_dir)/rv64uzbc/Makefrag
 include $(src_dir)/rv64uzbkb/Makefrag
 include $(src_dir)/rv64uzbkx/Makefrag
 include $(src_dir)/rv64uzbs/Makefrag
+include $(src_dir)/rv64uzcb/Makefrag
 include $(src_dir)/rv64uzknh/Makefrag
 include $(src_dir)/rv64uzicond/Makefrag
 include $(src_dir)/rv64si/Makefrag
@@ -56,6 +57,7 @@ include $(src_dir)/rv32uzbc/Makefrag
 include $(src_dir)/rv32uzbkb/Makefrag
 include $(src_dir)/rv32uzbkx/Makefrag
 include $(src_dir)/rv32uzbs/Makefrag
+include $(src_dir)/rv32uzcb/Makefrag
 include $(src_dir)/rv32uzknh/Makefrag
 include $(src_dir)/rv32uzicond/Makefrag
 include $(src_dir)/rv32si/Makefrag
@@ -92,10 +94,10 @@ vpath %.S $(src_dir)
 	$(RISCV_OBJDUMP) $< > $@
 
 %.out: %
-	$(RISCV_SIM) --isa=rv64gch_ziccid_zfa_zfh_zicboz_svnapot_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
+	$(RISCV_SIM) --isa=rv64gch_ziccid_zfa_zfh_zicboz_svnapot_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zcb_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
 
 %.out32: %
-	$(RISCV_SIM) --isa=rv32gc_ziccid_zfa_zfh_zicboz_svnapot_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
+	$(RISCV_SIM) --isa=rv32gc_ziccid_zfa_zfh_zicboz_svnapot_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zcb_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
 
 define compile_template
 
@@ -142,6 +144,7 @@ $(eval $(call compile_template,rv64uzbc,-march=rv64g_zbc -mabi=lp64d))
 $(eval $(call compile_template,rv64uzbkb,-march=rv64g_zbkb -mabi=lp64))
 $(eval $(call compile_template,rv64uzbkx,-march=rv64g_zbkx -mabi=lp64))
 $(eval $(call compile_template,rv64uzbs,-march=rv64g_zbs -mabi=lp64d))
+$(eval $(call compile_template,rv64uzcb,-march=rv64gc_zba_zbb_zcb -mabi=lp64d))
 $(eval $(call compile_template,rv64uzknh,-march=rv64g_zknh -mabi=lp64d))
 $(eval $(call compile_template,rv64uzicond,-march=rv64g_zicond -mabi=lp64))
 $(eval $(call compile_template,rv64mzicbo,-march=rv64g_zicboz -mabi=lp64d))
@@ -171,6 +174,7 @@ $(eval $(call compile_template,rv32uzbc,-march=rv32g_zbc -mabi=ilp32))
 $(eval $(call compile_template,rv32uzbkb,-march=rv32g_zbkb -mabi=ilp32))
 $(eval $(call compile_template,rv32uzbkx,-march=rv32g_zbkx -mabi=ilp32))
 $(eval $(call compile_template,rv32uzbs,-march=rv32g_zbs -mabi=ilp32))
+$(eval $(call compile_template,rv32uzcb,-march=rv32gc_zbb_zcb -mabi=ilp32))
 $(eval $(call compile_template,rv32uzknh,-march=rv32g_zknh -mabi=ilp32))
 $(eval $(call compile_template,rv32uzicond,-march=rv32g_zicond -mabi=ilp32))
 $(eval $(call compile_template,rv32si,-march=rv32g -mabi=ilp32))
