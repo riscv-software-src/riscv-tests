@@ -1,0 +1,9 @@
+#=======================================================================
+# Makefrag for rv64uzkne tests
+#-----------------------------------------------------------------------
+
+rv64uzkne_sc_tests = \
+	aes64es aes64esm aes64ks1i aes64ks2 \
+
+rv64uzkne_p_tests = $(addprefix rv64uzkne-p-, $(rv64uzkne_sc_tests))
+rv64uzkne_v_tests = $(addprefix rv64uzkne-v-, $(rv64uzkne_sc_tests))

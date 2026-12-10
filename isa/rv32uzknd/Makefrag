@@ -1,0 +1,9 @@
+#=======================================================================
+# Makefrag for rv32uzknd tests
+#-----------------------------------------------------------------------
+
+rv32uzknd_sc_tests = \
+	aes32dsi aes32dsmi \
+
+rv32uzknd_p_tests = $(addprefix rv32uzknd-p-, $(rv32uzknd_sc_tests))
+rv32uzknd_v_tests = $(addprefix rv32uzknd-v-, $(rv32uzknd_sc_tests))
