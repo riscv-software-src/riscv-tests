@@ -101,6 +101,23 @@ RVTEST_CODE_BEGIN
   TEST_FSGNJD_SP(76, 0, 0xffffffff11111111, 0x7fffffff11111111, 0xffffffff91111111)
   TEST_FSGNJD_SP(77, 0, 0xffffffff11111111, 0x7fffffff11111111, 0x8000000000000000)
 
+// Test NaN-boxing across mismatched-size moves: a single-precision write
+// must set the upper 32 bits, and a single-precision read or store must use
+// only the lower 32 bits.
+#define TEST_MOVE_MIXED(n, result, code...) \
+  TEST_CASE(n, a0, result, \
+    la a3, mixed_buf; \
+    code)
+
+  TEST_MOVE_MIXED(80, 0xffffffff12345678, li a1, 0x12345678; fmv.w.x f0, a1; fmv.x.d a0, f0)
+  TEST_MOVE_MIXED(81, 0xffffffff12345678, li a1, 0x12345678; fmv.w.x f0, a1; fsd f0, 0(a3); ld a0, 0(a3))
+  TEST_MOVE_MIXED(82, 0xffffffff12345678, li a1, 0x12345678; sw a1, 0(a3); flw f0, 0(a3); fmv.x.d a0, f0)
+  TEST_MOVE_MIXED(83, 0xffffffff12345678, li a1, 0x12345678; sw a1, 0(a3); flw f0, 0(a3); fsd f0, 0(a3); ld a0, 0(a3))
+  TEST_MOVE_MIXED(84, 0x0000000089abcdef, li a1, 0x0123456789abcdef; fmv.d.x f0, a1; sd x0, 0(a3); fsw f0, 0(a3); ld a0, 0(a3))
+  TEST_MOVE_MIXED(85, 0xffffffff89abcdef, li a1, 0x0123456789abcdef; fmv.d.x f0, a1; fmv.x.w a0, f0)
+  TEST_MOVE_MIXED(86, 0x0000000089abcdef, li a1, 0x0123456789abcdef; sd a1, 0(a3); fld f0, 0(a3); sd x0, 0(a3); fsw f0, 0(a3); ld a0, 0(a3))
+  TEST_MOVE_MIXED(87, 0xffffffff89abcdef, li a1, 0x0123456789abcdef; sd a1, 0(a3); fld f0, 0(a3); fmv.x.w a0, f0)
+
   TEST_PASSFAIL
 
 RVTEST_CODE_END
@@ -109,5 +126,8 @@ RVTEST_CODE_END
 RVTEST_DATA_BEGIN
 
   TEST_DATA
+
+  .align 3
+mixed_buf: .dword 0
 
 RVTEST_DATA_END
