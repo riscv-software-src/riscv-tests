@@ -29,6 +29,10 @@ RVTEST_CODE_BEGIN
   TEST_RR_OP( 9, divuw, -1,      1, 0 );
   TEST_RR_OP(10, divuw, -1,      0, 0 );
 
+  # Inputs whose upper 32 bits are not the sign extension of bit 31.
+  TEST_RR_OP( 11, divuw, 0x000000007ffffffc, 0x55555555fffffff9, 0xaaaaaaaa00000002 );
+  TEST_RR_OP( 12, divuw, 0xffffffffffffffff, 0x1234567880000000, 0xfedcba9800000000 );
+
   TEST_PASSFAIL
 
 RVTEST_CODE_END
