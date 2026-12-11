@@ -91,6 +91,15 @@ RISCV_SIM ?= spike
 
 vpath %.S $(src_dir)
 
+# Record the files each test includes, such as the rv64 source that an rv32
+# test wraps, so that editing one rebuilds every test that uses it.
+DEPFLAGS = -MMD -MP -MT $@ -MF $@.d
+
+# The v tests also compile the env/v sources, but the dependency file only
+# keeps the last source compiled, so list those files directly.
+v_env_srcs = $(wildcard $(src_dir)/../env/v/*.S $(src_dir)/../env/v/*.c \
+                        $(src_dir)/../env/v/*.h $(src_dir)/../env/*.h)
+
 #------------------------------------------------------------
 # Build assembly tests
 
@@ -106,11 +115,11 @@ vpath %.S $(src_dir)
 define compile_template
 
 $$($(1)_p_tests): $(1)-p-%: $(1)/%.S
-	$$(RISCV_GCC) $(2) $$(RISCV_GCC_OPTS) -I$(src_dir)/../env/p -I$(src_dir)/macros/scalar -T$(src_dir)/../env/p/link.ld $$< -o $$@
+	$$(RISCV_GCC) $(2) $$(RISCV_GCC_OPTS) $$(DEPFLAGS) -I$(src_dir)/../env/p -I$(src_dir)/macros/scalar -T$(src_dir)/../env/p/link.ld $$< -o $$@
 $(1)_tests += $$($(1)_p_tests)
 
-$$($(1)_v_tests): $(1)-v-%: $(1)/%.S
-	$$(RISCV_GCC) $(2) $$(RISCV_GCC_OPTS) -DENTROPY=0x$$(shell echo \$$@ | md5sum | cut -c 1-7) -std=gnu99 -O2 -I$(src_dir)/../env/v -I$(src_dir)/macros/scalar -T$(src_dir)/../env/v/link.ld $(src_dir)/../env/v/entry.S $(src_dir)/../env/v/*.c $$< -o $$@
+$$($(1)_v_tests): $(1)-v-%: $(1)/%.S $$(v_env_srcs)
+	$$(RISCV_GCC) $(2) $$(RISCV_GCC_OPTS) $$(DEPFLAGS) -DENTROPY=0x$$(shell echo \$$@ | md5sum | cut -c 1-7) -std=gnu99 -O2 -I$(src_dir)/../env/v -I$(src_dir)/macros/scalar -T$(src_dir)/../env/v/link.ld $(src_dir)/../env/v/entry.S $(src_dir)/../env/v/*.c $$< -o $$@
 $(1)_tests += $$($(1)_v_tests)
 
 $(1)_tests_dump = $$(addsuffix .dump, $$($(1)_tests))
@@ -196,7 +205,11 @@ tests32_out = $(addsuffix .out32, $(filter rv32%,$(tests)))
 
 run: $(tests_out) $(tests32_out)
 
-junk += $(tests) $(tests_dump) $(tests_hex) $(tests_out) $(tests32_out)
+tests_dep = $(addsuffix .d, $(tests))
+
+-include $(tests_dep)
+
+junk += $(tests) $(tests_dump) $(tests_hex) $(tests_out) $(tests32_out) $(tests_dep)
 
 #------------------------------------------------------------
 # Default
