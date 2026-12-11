@@ -5,10 +5,27 @@ int main(void);
 
 trap_handler_t trap_handler[NHARTS] = {0};
 
+#ifdef HART_IDS
+extern const unsigned long hart_ids[NHARTS];
+#endif
+
+// Return this hart's position in HART_IDS, for indexing per-hart arrays.
+// Hart IDs need not be contiguous or start at 0.
+unsigned hart_index(void)
+{
+    unsigned long hartid = read_csr(mhartid);
+#ifdef HART_IDS
+    for (unsigned i = 0; i < NHARTS; i++) {
+        if (hart_ids[i] == hartid)
+            return i;
+    }
+#endif
+    return hartid;
+}
+
 void set_trap_handler(trap_handler_t handler)
 {
-    unsigned hartid = read_csr(mhartid);
-    trap_handler[hartid] = handler;
+    trap_handler[hart_index()] = handler;
 }
 
 void enable_timer_interrupts()
@@ -20,8 +37,9 @@ void enable_timer_interrupts()
 void handle_trap(unsigned int mcause, void *mepc, void *sp)
 {
     unsigned hartid = read_csr(mhartid);
-    if (trap_handler[hartid]) {
-        trap_handler[hartid](hartid, mcause, mepc, sp);
+    unsigned index = hart_index();
+    if (trap_handler[index]) {
+        trap_handler[index](hartid, mcause, mepc, sp);
         return;
     }
 

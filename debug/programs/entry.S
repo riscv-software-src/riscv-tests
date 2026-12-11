@@ -58,12 +58,30 @@ handle_reset:
   la gp, __global_pointer$
 .option pop
 
+  # Find this hart's index, its position in HART_IDS, and keep it in s1.
+  # Without HART_IDS, assume hart IDs are contiguous and start at 0.
+  csrr  s1, CSR_MHARTID
+#ifdef HART_IDS
+  la    t2, hart_ids
+  li    t0, 0
+  li    t1, NHARTS
+4:
+  beq   t0, t1, 5f
+  LREG  a2, 0(t2)
+  beq   a2, s1, 6f
+  addi  t2, t2, REGBYTES
+  addi  t0, t0, 1
+  j     4b
+6:
+  mv    s1, t0
+5:
+#endif
+
   # Initialize stack pointer.
   la    sp, stack_bottom
   # Give each hart STACK_SIZE of stack.
-  # Assume hart IDs are contiguous and start at 0.
   li    t1, STACK_SIZE
-  csrr  t0, CSR_MHARTID
+  mv    t0, s1
   # Don't use mul instruction because not all harts support it.
   addi  t0, t0, 1
 1:
@@ -89,8 +107,8 @@ handle_reset:
   csrwi mstatus, 0
 
 #ifdef MULTICORE
-  csrr  t0, CSR_MHARTID
-  bnez  t0, wait_until_initialized
+  # The hart with index 0 does the initialization.
+  bnez  s1, wait_until_initialized
 #endif
 
   la    t0, __bss_start
@@ -225,3 +243,13 @@ stack_bottom:
 stack_top:
 initialized:
   .word 0
+#ifdef HART_IDS
+  .globl hart_ids
+  .align 3
+hart_ids:
+#if XLEN == 64
+  .dword HART_IDS
+#else
+  .word HART_IDS
+#endif
+#endif
