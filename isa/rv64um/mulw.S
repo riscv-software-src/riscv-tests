@@ -25,6 +25,10 @@ RVTEST_CODE_BEGIN
   TEST_RR_OP( 6,  mulw, 0x0000000000000000, 0xffffffff80000000, 0x00000000 );
   TEST_RR_OP( 7,  mulw, 0x0000000000000000, 0xffffffff80000000, 0xffffffffffff8000 );
 
+  # Inputs whose upper 32 bits are not the sign extension of bit 31.
+  TEST_RR_OP( 30, mulw, 0xffffffff80000003, 0x5555555580000001, 0xaaaaaaaa00000003 );
+  TEST_RR_OP( 31, mulw, 0x0000000000000000, 0x1234567800010000, 0xfedcba9800010000 );
+
   #-------------------------------------------------------------
   # Source/Destination tests
   #-------------------------------------------------------------
