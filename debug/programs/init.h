@@ -9,6 +9,7 @@
 typedef void* (*trap_handler_t)(unsigned hartid, unsigned mcause, void *mepc,
         void *sp);
 void set_trap_handler(trap_handler_t handler);
+unsigned hart_index(void);
 void enable_timer_interrupts();
 
 #endif
