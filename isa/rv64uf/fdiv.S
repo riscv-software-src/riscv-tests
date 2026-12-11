@@ -28,6 +28,10 @@ RVTEST_CODE_BEGIN
 
   TEST_FP_OP1_S(8,  fsqrt.s, 1, 13.076696, 171.0);
 
+  # Dividing a zero by a negative number flips the sign of the zero.
+  TEST_FP_OP2_S_HEX(30,  fdiv.s, 0, 0x80000000, 0x00000000, 0xbf800000);
+  TEST_FP_OP2_S_HEX(31,  fdiv.s, 0, 0x00000000, 0x80000000, 0xbf800000);
+
   TEST_PASSFAIL
 
 RVTEST_CODE_END
