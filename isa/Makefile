@@ -110,7 +110,7 @@ v_env_srcs = $(wildcard $(src_dir)/../env/v/*.S $(src_dir)/../env/v/*.c \
 	$(RISCV_SIM) --isa=rv64gch_ziccid_zfa_zfh_zicboz_svnapot_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zcb_zknd_zkne_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
 
 %.out32: %
-	$(RISCV_SIM) --isa=rv32gc_ziccid_zfa_zfh_zicboz_svnapot_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zcb_zknd_zkne_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
+	$(RISCV_SIM) --isa=rv32gc_ziccid_zfa_zfh_zicboz_zicntr_zba_zbb_zbkb_zbkx_zbc_zbs_zcb_zknd_zkne_zknh_zicond_zicclsm_zacas_zabha_zalasr $< 2> $@
 
 define compile_template
 

@@ -56,6 +56,13 @@ class Hart:
     # Supports the cease instruction, which causes a hart to become unavailable.
     support_cease = False
 
+    # Value of this hart's mhartid CSR. (hart.id, set by Target, is the
+    # hart's index for the debugger, not its mhartid.) Set this when the
+    # harts' mhartid values are not 0..N-1 in the order of Target.harts. The
+    # test programs then find each hart's position in Target.harts and use it
+    # to pick a stack and per-hart data.
+    mhartid = None
+
     progbufsize = None
 
     def __init__(self, misa=None, system=None, link_script_path=None,
@@ -237,6 +244,11 @@ class Target:
                 "-mcmodel=medany",
                 f"-DXLEN={hart.xlen}",
                 "-o", binary_name]
+
+        if any(h.mhartid is not None for h in self.harts):
+            args.append("-DHART_IDS=" + ",".join(
+                str(h.index if h.mhartid is None else h.mhartid)
+                for h in self.harts))
 
         if hart.extensionSupported('e'):
             args.append("-march=rv32e_zicsr")
