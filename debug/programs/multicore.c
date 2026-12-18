@@ -45,7 +45,7 @@ static unsigned interrupt_count[NHARTS];
 static unsigned delta = 0x100;
 void *increment_count(unsigned hartid, unsigned mcause, void *mepc, void *sp)
 {
-    interrupt_count[hartid]++;
+    interrupt_count[hart_index()]++;
     MTIMECMP[hartid] = MTIME + delta;
     return mepc;
 }
@@ -53,8 +53,9 @@ void *increment_count(unsigned hartid, unsigned mcause, void *mepc, void *sp)
 int main()
 {
     uint32_t hartid = read_csr(mhartid);
-    hart_count[hartid] = 0;
-    interrupt_count[hartid] = 0;
+    unsigned index = hart_index();
+    hart_count[index] = 0;
+    interrupt_count[index] = 0;
 
     set_trap_handler(increment_count);
     // Despite being memory-mapped, there appears to be one mtimecmp
@@ -79,11 +80,11 @@ int main()
                 ;
 
             if (hartid & 1)
-                buf[i] = 'A' + ((i + hartid + hart_count[hartid]) % 26);
+                buf[i] = 'A' + ((i + hartid + hart_count[index]) % 26);
             else
-                buf[i] = 'a' + ((i + hartid + hart_count[hartid]) % 26);
+                buf[i] = 'a' + ((i + hartid + hart_count[index]) % 26);
         }
         put_lock(&buf_lock);
-        hart_count[hartid]++;
+        hart_count[index]++;
     }
 }

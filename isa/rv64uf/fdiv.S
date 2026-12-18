@@ -28,6 +28,29 @@ RVTEST_CODE_BEGIN
 
   TEST_FP_OP1_S(8,  fsqrt.s, 1, 13.076696, 171.0);
 
+  #-------------------------------------------------------------
+  # Static rounding mode tests
+  #-------------------------------------------------------------
+
+#define TEST_FDIV_S_RM(n, rm, flags, result, val1, val2) \
+  TEST_FP_OP_S_INTERNAL(n, flags, word result, word val1, word val2, float 0, \
+                        fdiv.s f13, f10, f11, rm; fmv.x.s a0, f13)
+
+  TEST_FDIV_S_RM( 9, rne, 1, 0x3eaaaaab, 0x3f800000, 0x40400000);
+  TEST_FDIV_S_RM(10, rtz, 1, 0x3eaaaaaa, 0x3f800000, 0x40400000);
+  TEST_FDIV_S_RM(11, rdn, 1, 0x3eaaaaaa, 0x3f800000, 0x40400000);
+  TEST_FDIV_S_RM(12, rup, 1, 0x3eaaaaab, 0x3f800000, 0x40400000);
+  TEST_FDIV_S_RM(13, rmm, 1, 0x3eaaaaab, 0x3f800000, 0x40400000);
+  TEST_FDIV_S_RM(14, rne, 1, 0xbeaaaaab, 0xbf800000, 0x40400000);
+  TEST_FDIV_S_RM(15, rtz, 1, 0xbeaaaaaa, 0xbf800000, 0x40400000);
+  TEST_FDIV_S_RM(16, rdn, 1, 0xbeaaaaab, 0xbf800000, 0x40400000);
+  TEST_FDIV_S_RM(17, rup, 1, 0xbeaaaaaa, 0xbf800000, 0x40400000);
+  TEST_FDIV_S_RM(18, rmm, 1, 0xbeaaaaab, 0xbf800000, 0x40400000);
+
+  # 5 * 2^-149 / 2 lies exactly halfway between two subnormals, so rmm and rne differ.
+  TEST_FDIV_S_RM(19, rne, 3, 0x00000002, 0x00000005, 0x40000000);
+  TEST_FDIV_S_RM(20, rmm, 3, 0x00000003, 0x00000005, 0x40000000);
+
   TEST_PASSFAIL
 
 RVTEST_CODE_END
