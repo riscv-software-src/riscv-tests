@@ -38,6 +38,10 @@ RVTEST_CODE_BEGIN
 
   TEST_IMM_OP( 16, addiw, 0xffffffff80000000, 0x7fffffff, 0x001 );
 
+  # Inputs whose upper 32 bits are not the sign extension of bit 31.
+  TEST_IMM_OP( 26, addiw, 0xffffffff80000800, 0x5555555580000001, 2047 );
+  TEST_IMM_OP( 27, addiw, 0xffffffff80000000, 0x123456787fffffff, 1 );
+
   #-------------------------------------------------------------
   # Source/Destination tests
   #-------------------------------------------------------------
