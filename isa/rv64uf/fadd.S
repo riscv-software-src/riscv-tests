@@ -32,6 +32,13 @@ RVTEST_CODE_BEGIN
   # Is the canonical NaN generated for Inf - Inf?
   TEST_FP_OP2_S_HEX(11,  fsub.s, 0x10, qNaNf, Inff, Inff);
 
+  # Results that must be negative zero, plus +0 + -0, which is +0 under rne.
+  TEST_FP_OP2_S_HEX(12,  fadd.s, 0, 0x80000000, 0x80000000, 0x80000000);
+  TEST_FP_OP2_S_HEX(13,  fadd.s, 0, 0x00000000, 0x00000000, 0x80000000);
+  TEST_FP_OP2_S_HEX(14,  fsub.s, 0, 0x80000000, 0x80000000, 0x00000000);
+  TEST_FP_OP2_S_HEX(15,  fmul.s, 0, 0x80000000, 0xbf800000, 0x00000000);
+  TEST_FP_OP2_S_HEX(16,  fmul.s, 0, 0x80000000, 0x00000000, 0x80000000);
+
   TEST_PASSFAIL
 
 RVTEST_CODE_END
