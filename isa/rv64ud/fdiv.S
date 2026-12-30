@@ -18,6 +18,9 @@ RVTEST_CODE_BEGIN
     #undef TEST_FP_OP2_D
     #define TEST_FP_OP2_D TEST_FP_OP2_D32
 
+    #undef TEST_FP_OP2_D_HEX
+    #define TEST_FP_OP2_D_HEX TEST_FP_OP2_D32_HEX
+
     #undef TEST_FP_OP1_D
     #define TEST_FP_OP1_D TEST_FP_OP1_D32
 
@@ -70,6 +73,10 @@ RVTEST_CODE_BEGIN
   # 5 * 2^-1074 / 2 lies exactly halfway between two subnormals, so rmm and rne differ.
   TEST_FDIV_D_RM(27, rne, 3, 0x0000000000000002, 0x0000000000000005, 0x4000000000000000);
   TEST_FDIV_D_RM(28, rmm, 3, 0x0000000000000003, 0x0000000000000005, 0x4000000000000000);
+
+  # Dividing a zero by a negative number flips the sign of the zero.
+  TEST_FP_OP2_D_HEX(30,  fdiv.d, 0, 0x8000000000000000, 0x0000000000000000, 0xbff0000000000000);
+  TEST_FP_OP2_D_HEX(31,  fdiv.d, 0, 0x0000000000000000, 0x8000000000000000, 0xbff0000000000000);
 
   TEST_PASSFAIL
 
